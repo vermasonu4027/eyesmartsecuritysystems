@@ -47,14 +47,13 @@ function Sheet({ open = false, onOpenChange, children }: SheetProps) {
 
 function SheetTrigger({
   children,
-  asChild,
 }: {
   children: React.ReactNode;
   asChild?: boolean;
 }) {
   const { open, onOpenChange } = useSheetContext();
 
-  return React.cloneElement(children as React.ReactElement<any>, {
+  return React.cloneElement(children as React.ReactElement<React.HTMLAttributes<HTMLElement>>, {
     onClick: () => onOpenChange(!open),
   });
 }

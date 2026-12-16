@@ -1,9 +1,10 @@
 import { MetadataRoute } from "next";
 import { getBlogPosts } from "@/lib/blog";
 import { productCategories } from "@/data/products";
+import { SITE_URL } from "@/lib/constants";
 
 export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
-  const baseUrl = "https://eyesmartsecuritysystems.com";
+  const baseUrl = SITE_URL;
 
   const staticRoutes: MetadataRoute.Sitemap = [
     { url: baseUrl, lastModified: new Date(), priority: 1.0 },

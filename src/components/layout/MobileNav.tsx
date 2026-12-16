@@ -6,7 +6,7 @@ import { motion } from "framer-motion";
 import { Phone } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { business } from "@/data/business";
-import { mainNav, footerNav } from "@/data/navigation";
+import { mainNav } from "@/data/navigation";
 
 interface MobileNavProps {
   isOpen: boolean;
@@ -44,22 +44,24 @@ export function MobileNav({ isOpen, onClose }: MobileNavProps) {
   };
 
   useEffect(() => {
-    if (isOpen) {
-      setTimeout(() => {
-        firstLinkRef.current?.focus();
-      }, 0);
-      document.addEventListener("keydown", handleKeyDown);
-    }
+    if (!isOpen) return;
+
+    const handleKeyDown = (e: KeyboardEvent) => {
+      if (e.key === "Escape") {
+        onClose?.();
+      }
+    };
+
+    const focusTimer = setTimeout(() => {
+      firstLinkRef.current?.focus();
+    }, 0);
+    document.addEventListener("keydown", handleKeyDown);
+
     return () => {
+      clearTimeout(focusTimer);
       document.removeEventListener("keydown", handleKeyDown);
     };
-  }, [isOpen]);
-
-  const handleKeyDown = (e: KeyboardEvent) => {
-    if (e.key === "Escape" && isOpen) {
-      onClose?.();
-    }
-  };
+  }, [isOpen, onClose]);
 
   return (
     <motion.div

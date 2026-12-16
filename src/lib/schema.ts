@@ -1,4 +1,3 @@
-import { ReactNode } from "react";
 import { SITE_URL } from "@/lib/constants";
 
 export interface BreadcrumbItem {
@@ -74,6 +73,7 @@ export function faqSchema(faqs: FAQItem[], pageUrl: string) {
   return {
     "@context": "https://schema.org",
     "@type": "FAQPage",
+    url: pageUrl,
     mainEntity: faqs.map((faq) => ({
       "@type": "Question",
       name: faq.q,
@@ -88,7 +88,7 @@ export function faqSchema(faqs: FAQItem[], pageUrl: string) {
 /**
  * Helper to create JSON-LD script element
  */
-export function createJsonLdScript(data: Record<string, any>) {
+export function createJsonLdScript(data: Record<string, unknown>) {
   return {
     __html: JSON.stringify(data),
   };
