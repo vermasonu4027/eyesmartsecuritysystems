@@ -1,5 +1,6 @@
 export function normalizeIndianMobile(value: string): string {
-  return value.replace(/^(\+91|91|0)/, '').trim();
+  const digits = value.replace(/[\s\-().]/g, '');
+  return digits.replace(/^(\+91|91|0)(?=\d{10}$)/, '');
 }
 
 export function isValidIndianMobile(value: string): boolean {

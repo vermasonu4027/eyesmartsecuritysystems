@@ -44,7 +44,7 @@ export function WhyChooseUs() {
         <motion.div className="text-center mb-12" variants={fadeInUpVariant}>
           <h2 className="text-4xl font-bold mb-4">Why Choose Eye Smart?</h2>
           <p className="text-lg text-muted-foreground">
-            What makes us Delhi NCR's most trusted security provider
+            What makes us Delhi NCR&apos;s most trusted security provider
           </p>
         </motion.div>
 

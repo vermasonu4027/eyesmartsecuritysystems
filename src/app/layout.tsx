@@ -5,6 +5,7 @@ import { Footer } from "@/components/layout/Footer";
 import { FloatingActions } from "@/components/layout/FloatingActions";
 import { MotionProvider } from "@/components/providers/MotionProvider";
 import { Toaster } from "sonner";
+import { SITE_URL } from "@/lib/constants";
 import "./globals.css";
 
 const plusJakartaSans = Plus_Jakarta_Sans({
@@ -29,7 +30,7 @@ export const viewport: Viewport = {
 };
 
 export const metadata: Metadata = {
-  metadataBase: new URL("https://eyesmartsecuritysystems.com"),
+  metadataBase: new URL(SITE_URL),
   title: {
     template: "%s | Eye Smart Security Systems",
     default: "Eye Smart Security Systems | CCTV & Security Solutions Delhi NCR",

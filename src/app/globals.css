@@ -166,3 +166,9 @@
     @apply !transition-none !animate-none;
   }
 }
+
+/* reCAPTCHA v3: hide the floating badge. Allowed by Google as long as the
+   reCAPTCHA notice is shown on the form (see QuoteForm.tsx). */
+.grecaptcha-badge {
+  visibility: hidden !important;
+}

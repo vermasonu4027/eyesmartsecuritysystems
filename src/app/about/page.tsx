@@ -33,7 +33,7 @@ export default function AboutPage() {
             Founded in 2013, Eye Smart Security Systems began with a simple mission: to make professional-grade security affordable and accessible to every property owner in Delhi NCR.
           </p>
           <p className="text-lg text-muted-foreground leading-relaxed">
-            What started as a small team of passionate security experts has grown into Delhi NCR's most trusted security partner. Over the years, we've installed systems in over 1,000 homes and businesses, earning the trust and confidence of our customers through reliability, transparency, and 24/7 support.
+            What started as a small team of passionate security experts has grown into Delhi NCR&apos;s most trusted security partner. Over the years, we&apos;ve installed systems in over 1,000 homes and businesses, earning the trust and confidence of our customers through reliability, transparency, and 24/7 support.
           </p>
         </div>
       </section>

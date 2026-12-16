@@ -29,15 +29,14 @@ function DropdownMenu({ children }: { children: React.ReactNode }) {
 
 function DropdownMenuTrigger({
   children,
-  asChild,
 }: {
   children: React.ReactNode;
   asChild?: boolean;
 }) {
   const { open, setOpen } = useDropdownMenu();
 
-  return React.cloneElement(children as React.ReactElement<any>, {
-    onClick: (e: React.MouseEvent<any>) => {
+  return React.cloneElement(children as React.ReactElement<React.HTMLAttributes<HTMLElement>>, {
+    onClick: (e: React.MouseEvent<HTMLElement>) => {
       e.stopPropagation();
       setOpen(!open);
     },

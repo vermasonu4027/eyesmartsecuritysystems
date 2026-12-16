@@ -33,7 +33,7 @@ export function Testimonials() {
                   />
                 ))}
               </div>
-              <p className="text-muted-foreground mb-4 italic">"{testimonial.text}"</p>
+              <p className="text-muted-foreground mb-4 italic">&ldquo;{testimonial.text}&rdquo;</p>
               <div className="border-t border-border pt-4">
                 <p className="font-semibold text-sm">{testimonial.name}</p>
                 <p className="text-xs text-muted-foreground">{testimonial.location}</p>

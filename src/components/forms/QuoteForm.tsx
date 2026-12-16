@@ -1,13 +1,38 @@
 "use client";
 
 import { useState } from "react";
+import Script from "next/script";
 import { useForm } from "react-hook-form";
 import { zodResolver } from "@hookform/resolvers/zod";
 import { z } from "zod";
 import { Button } from "@/components/ui/button";
 import { services } from "@/data/services";
 import { isValidIndianMobile, normalizeIndianMobile } from "@/lib/validation";
+import { RECAPTCHA_ACTION, RECAPTCHA_SITE_KEY } from "@/lib/constants";
 import { toast } from "sonner";
+
+declare global {
+  interface Window {
+    grecaptcha?: {
+      ready: (cb: () => void) => void;
+      execute: (siteKey: string, options: { action: string }) => Promise<string>;
+    };
+  }
+}
+
+/** Get a fresh reCAPTCHA v3 token (tokens expire after 2 minutes, so fetch at submit time). */
+function getRecaptchaToken(): Promise<string> {
+  return new Promise((resolve, reject) => {
+    const grecaptcha = window.grecaptcha;
+    if (!grecaptcha) {
+      reject(new Error("reCAPTCHA not loaded"));
+      return;
+    }
+    grecaptcha.ready(() => {
+      grecaptcha.execute(RECAPTCHA_SITE_KEY, { action: RECAPTCHA_ACTION }).then(resolve, reject);
+    });
+  });
+}
 
 const quoteFormSchema = z.object({
   name: z.string().min(2, "Name is required"),
@@ -27,13 +52,18 @@ export function QuoteForm() {
   });
 
   const onSubmit = async (data: QuoteFormInputs) => {
-    if (data.honeypot) {
-      console.log("Honeypot field filled");
-      return;
-    }
+    if (data.honeypot) return;
 
     setIsSubmitting(true);
     try {
+      let recaptchaToken: string;
+      try {
+        recaptchaToken = await getRecaptchaToken();
+      } catch {
+        toast.error("Spam check couldn't load. Please disable ad-blockers for this site or call us directly.");
+        return;
+      }
+
       const res = await fetch("/api/contact", {
         method: "POST",
         headers: { "Content-Type": "application/json" },
@@ -43,7 +73,8 @@ export function QuoteForm() {
           email: data.email,
           service: data.service,
           message: data.message || "",
-          recaptchaToken: "", // reCAPTCHA token would go here if needed
+          recaptchaToken,
+          honeypot: data.honeypot || "",
         }),
       });
 
@@ -54,7 +85,7 @@ export function QuoteForm() {
       } else {
         toast.error(result.error || "Failed to send request. Please try again.");
       }
-    } catch (error) {
+    } catch {
       toast.error("An error occurred. Please try again or call us directly.");
     } finally {
       setIsSubmitting(false);
@@ -63,6 +94,10 @@ export function QuoteForm() {
 
   return (
     <form onSubmit={handleSubmit(onSubmit)} className="space-y-6 max-w-2xl mx-auto">
+      <Script
+        src={`https://www.google.com/recaptcha/api.js?render=${RECAPTCHA_SITE_KEY}`}
+        strategy="afterInteractive"
+      />
       <div>
         <label className="block text-sm font-medium mb-2">Full Name *</label>
         <input
@@ -130,14 +165,34 @@ export function QuoteForm() {
         />
       </div>
 
-      <input {...register("honeypot")} type="text" style={{ display: "none" }} />
+      <input
+        {...register("honeypot")}
+        type="text"
+        tabIndex={-1}
+        autoComplete="off"
+        aria-hidden="true"
+        style={{ display: "none" }}
+      />
 
       <Button type="submit" size="lg" disabled={isSubmitting} className="w-full">
         {isSubmitting ? "Sending..." : "Get Free Quote"}
       </Button>
 
       <p className="text-xs text-muted-foreground text-center">
-        We'll respond within 24 hours. No spam, ever.
+        We&apos;ll respond within 24 hours. No spam, ever.
+      </p>
+
+      {/* Required attribution because the reCAPTCHA badge is hidden (see globals.css). */}
+      <p className="text-[11px] leading-snug text-muted-foreground text-center">
+        This site is protected by reCAPTCHA and the Google{" "}
+        <a href="https://policies.google.com/privacy" target="_blank" rel="noopener noreferrer" className="underline hover:text-foreground">
+          Privacy Policy
+        </a>{" "}
+        and{" "}
+        <a href="https://policies.google.com/terms" target="_blank" rel="noopener noreferrer" className="underline hover:text-foreground">
+          Terms of Service
+        </a>{" "}
+        apply.
       </p>
     </form>
   );

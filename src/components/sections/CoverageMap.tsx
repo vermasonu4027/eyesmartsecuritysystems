@@ -35,7 +35,7 @@ export function CoverageMap() {
 
         <motion.div variants={fadeInUpVariant} className="mt-12 bg-card border border-border rounded-lg p-8 text-center">
           <p className="text-muted-foreground mb-4">
-            Can't find your area? <strong>Call us at +91 63079 72402</strong> — we may service your location
+            Can&apos;t find your area? <strong>Call us at +91 63079 72402</strong> — we may service your location
           </p>
         </motion.div>
       </div>
