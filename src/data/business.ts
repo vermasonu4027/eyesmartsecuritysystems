@@ -16,8 +16,8 @@ export const business: Business = {
     country: "India",
   },
   geo: {
-    lat: 28.5355,
-    lng: 77.391,
+    lat: 28.5491,
+    lng: 77.4003,
   },
   hours: {
     weekdays: "Mon–Sat: 9:00 AM – 8:00 PM",
