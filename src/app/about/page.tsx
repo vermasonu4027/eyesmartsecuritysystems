@@ -1,12 +1,12 @@
 import { Metadata } from "next";
 import { buildMetadata } from "@/lib/seo";
 import { PageHero } from "@/components/sections/PageHero";
-import { AnimatedStats } from "@/components/sections/AnimatedStats";
-import { TrustStrip } from "@/components/sections/TrustStrip";
+import { TrustStrip } from "@/components/home/TrustStrip";
+import { business, yearsInBusiness } from "@/data/business";
 
 export const metadata: Metadata = buildMetadata(
   "About Us",
-  "Learn about Eye Smart Security Systems — Delhi NCR's trusted security partner since 2013. We've installed systems in over 1,000 homes and businesses.",
+  "Learn about Eye Smart Security Systems, Delhi NCR's commercial security installer since 2013, with 3,000+ CCTV, biometric and access control installations for shops, offices and cafés.",
   "/about"
 );
 
@@ -15,14 +15,14 @@ export default function AboutPage() {
     <>
       <PageHero
         title="Delhi NCR's Trusted Security Partner Since 2013"
-        description="EYE SMART SECURITY SYSTEMS is a top-rated security system supplier and installer serving Noida, Greater Noida, and Ghaziabad since 2013. We bring professional-grade security solutions within reach of every home and business."
+        description="Since 2013, our Noida Sector 81 team has installed 3,000+ CCTV, biometric and access control systems for shops, offices and cafés across Delhi NCR and Agra."
         breadcrumbs={[
           { label: "Home", href: "/" },
           { label: "About" },
         ]}
         primaryCta={{
-          label: "Get Free Quote",
-          href: "/contact",
+          label: "Book Free Site Survey",
+          href: "/contact?intent=survey#quote",
         }}
       />
 
@@ -33,12 +33,29 @@ export default function AboutPage() {
             Founded in 2013, Eye Smart Security Systems began with a simple mission: to make professional-grade security affordable and accessible to every property owner in Delhi NCR.
           </p>
           <p className="text-lg text-muted-foreground leading-relaxed">
-            What started as a small team of passionate security experts has grown into Delhi NCR&apos;s most trusted security partner. Over the years, we&apos;ve installed systems in over 1,000 homes and businesses, earning the trust and confidence of our customers through reliability, transparency, and 24/7 support.
+            What started as a small team of passionate security experts has grown into Delhi NCR&apos;s most trusted security partner. Over the years, we&apos;ve completed 3,000+ installations for shops, offices, cafés and homes, earning the trust and confidence of our customers through reliability, transparency, and 24/7 support.
           </p>
         </div>
       </section>
 
-      <AnimatedStats />
+      <section aria-label="Eye Smart in numbers" className="py-16">
+        <div className="container">
+          <dl className="grid grid-cols-2 gap-8 text-center md:grid-cols-4">
+            {[
+              { value: "3,000+", label: "Installations" },
+              { value: `${yearsInBusiness}+`, label: "Years in business" },
+              { value: String(business.serviceAreas.length), label: "Cities served" },
+              { value: `${business.rating.value.toFixed(1)}★`, label: `Google rating (${business.rating.count}+ reviews)` },
+            ].map((stat) => (
+              <div key={stat.label} className="reveal">
+                <dt className="sr-only">{stat.label}</dt>
+                <dd className="text-4xl font-bold text-primary md:text-5xl">{stat.value}</dd>
+                <dd className="mt-1 text-sm text-muted-foreground">{stat.label}</dd>
+              </div>
+            ))}
+          </dl>
+        </div>
+      </section>
 
       <TrustStrip />
 

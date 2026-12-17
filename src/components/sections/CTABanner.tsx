@@ -1,25 +1,45 @@
-import Link from "next/link";
-import { Button } from "@/components/ui/button";
+import { CalendarCheck, Phone } from "lucide-react";
+import { TrackedLink } from "@/components/analytics/TrackedLink";
+import { buttonVariants } from "@/components/ui/button";
+import { business } from "@/data/business";
+import { surveyHref } from "@/data/navigation";
 
-export function CTABanner() {
+interface CTABannerProps {
+  title?: string;
+  description?: string;
+  city?: string;
+}
+
+export function CTABanner({
+  title = "Ready to Secure Your Shop, Office, or Café?",
+  description = "Book a free site survey. We'll map your blind spots and give you a clear, itemised quote. No obligation.",
+  city,
+}: CTABannerProps) {
+  const location = city ? "city_page" : "cta_banner";
   return (
-    <section className="py-20 bg-gradient-to-r from-primary to-primary-hover">
+    <section className="bg-gradient-to-br from-green-700 to-emerald-800 py-16 md:py-20">
       <div className="container text-center text-white">
-        <h2 className="text-4xl font-bold mb-6">Ready to Secure Your Property?</h2>
-        <p className="text-lg mb-8 opacity-90">
-          Get a free security assessment from our experts. No obligation, no pressure.
-        </p>
-        <div className="flex gap-4 justify-center flex-wrap">
-          <Link href="/contact">
-            <Button size="lg" variant="outline" className="text-white border-white hover:bg-white/10">
-              Get Free Quote
-            </Button>
-          </Link>
-          <a href="tel:+916307972402">
-            <Button size="lg" className="bg-white text-primary hover:bg-white/90">
-              Call Now: +91 63079 72402
-            </Button>
-          </a>
+        <h2 className="reveal text-3xl font-bold md:text-4xl">{title}</h2>
+        <p className="reveal mx-auto mt-4 max-w-2xl text-base text-green-50 md:text-lg">{description}</p>
+        <div className="mt-8 flex flex-col items-center justify-center gap-3 sm:flex-row">
+          <TrackedLink
+            href={surveyHref({ city })}
+            event="click_survey"
+            params={{ location, city }}
+            className={buttonVariants({ variant: "white", size: "lg", className: "sweep w-full sm:w-auto" })}
+          >
+            <CalendarCheck className="h-5 w-5" aria-hidden />
+            Book Free Site Survey
+          </TrackedLink>
+          <TrackedLink
+            href={`tel:${business.phone}`}
+            event="click_call"
+            params={{ location, city }}
+            className={buttonVariants({ variant: "outlineLight", size: "lg", className: "w-full sm:w-auto" })}
+          >
+            <Phone className="h-5 w-5" aria-hidden />
+            Call Now: {business.phoneDisplay}
+          </TrackedLink>
         </div>
       </div>
     </section>

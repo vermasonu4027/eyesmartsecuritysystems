@@ -2,29 +2,34 @@ import { FAQ } from "@/types";
 
 export const faqs: FAQ[] = [
   {
-    question: "Do you provide maintenance and after-sales support?",
+    question: "Do you offer AMC and maintenance for CCTV systems?",
     answer:
-      "Yes, we provide comprehensive after-sales support including on-site maintenance, troubleshooting, software updates, and spare parts replacement. Our 24/7 emergency support line is available for critical issues. We also offer annual maintenance contracts with regular inspections and cleaning.",
+      "Yes. Our annual maintenance contract (AMC) for a 4-camera system costs ₹2,999–₹4,999 per year + GST in Delhi NCR (₹3,999–₹5,999 in Agra). It covers periodic health checks, camera cleaning, DVR/NVR and hard-disk checks, and priority repair visits, backed by our 24/7 emergency support line.",
+    homepage: true,
   },
   {
-    question: "How long does the installation process take?",
+    question: "How long does CCTV installation take?",
     answer:
-      "Installation timelines vary depending on the project scope. A simple CCTV setup for a single room may take 4–6 hours, while a complete security solution for a large property can take 2–5 working days. We provide a detailed timeline estimate after the site survey, and our team coordinates scheduling to minimize disruption.",
+      "A 4-camera shop or café system is usually installed in 1 day, and an 8-camera office system with biometric attendance in 1–2 days. Larger multi-floor or warehouse projects are scheduled after the free site survey, and we plan work around your business hours to minimise disruption.",
+    homepage: true,
   },
   {
-    question: "Do you serve my area in Delhi NCR?",
+    question: "Which areas do you serve?",
     answer:
-      "We serve all of Delhi NCR including Delhi, Noida, Greater Noida, Ghaziabad, Gurgaon, and Faridabad. Whether you are in a residential colony, commercial office, retail shop, or industrial warehouse, we have the expertise and resources to provide installation and support services in your area.",
+      "We serve Delhi, Noida, Greater Noida, Ghaziabad, Gurgaon, Faridabad and Agra. Site surveys are same day in Noida, Greater Noida and Ghaziabad, next day in Delhi, Gurgaon and Faridabad, and scheduled 2–3 days ahead in Agra, where our team travels from our Noida Sector 81 office.",
+    homepage: true,
   },
   {
-    question: "How do I get a security quote for my property?",
+    question: "How much does CCTV installation cost, and is the site survey free?",
     answer:
-      "Getting a quote is simple. You can call us at +91 6307972402, send an email to info@eyesmartsecuritysystems.com, or use the 'Get a Free Quote' form on our website. Provide basic details like property type and location, and our team will get back to you with a customized quote.",
+      "The site survey is free. Our Shop & Café 4-Cam Kit (4 × 2.4MP cameras, DVR, 1TB, cabling and installation) costs ₹18,999–₹24,999 + GST in Delhi NCR, and the Office 8-Cam + Biometric Kit costs ₹64,999–₹99,000 + GST. Gurgaon adds ₹1,000, Faridabad ₹500 and Agra ₹3,000. Call +91 63079 72402 or WhatsApp us to book a survey.",
+    homepage: true,
   },
   {
-    question: "What is the average cost of CCTV camera installation in Delhi NCR?",
+    question: "Do you repair existing CCTV cameras and DVRs?",
     answer:
-      "CCTV camera installation in Delhi NCR typically ranges from ₹8,500 to ₹25,000 for standard HD analog packages (2 to 8 cameras), and ₹18,000 to ₹50,000+ for IP camera setups. Total pricing depends on camera resolution (2MP, 4MP, 8MP), hard drive storage capacity, cable routing distance, and property size.",
+      "Yes. We repair CCTV cameras, DVRs, NVRs, cabling and power supplies of most brands, including systems installed by others. A repair visit costs ₹499 + GST in Delhi NCR; Agra repairs are quoted on request because they include travel.",
+    homepage: true,
   },
   {
     question: "What is the difference between IP cameras and HD analog CCTV cameras?",
@@ -49,7 +54,7 @@ export const faqs: FAQ[] = [
   {
     question: "Which CCTV camera brands do you supply and install?",
     answer:
-      "We supply and professionally install leading OEM-certified security brands including CP Plus, Hikvision, Dahua, Honeywell, and Bosch. All equipment supplied by EyeSmart Security Systems is 100% genuine and comes with original manufacturer warranties ranging from 1 to 3 years.",
+      "We supply and install leading security brands including CP Plus, Hikvision, Dahua, eSSL and Honeywell. All equipment supplied by EyeSmart Security Systems is 100% genuine and comes with original manufacturer warranties ranging from 1 to 3 years.",
   },
   {
     question: "What commercial security systems do you install for businesses in Delhi NCR?",

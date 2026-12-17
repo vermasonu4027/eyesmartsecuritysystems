@@ -1,7 +1,7 @@
 import { ReactNode } from "react";
 import Image from "next/image";
 import Link from "next/link";
-import { Button } from "@/components/ui/button";
+import { buttonVariants } from "@/components/ui/button";
 import { cn } from "@/lib/utils";
 import { Breadcrumbs } from "@/components/ui/Breadcrumbs";
 
@@ -40,7 +40,7 @@ export function PageHero({
     <section
       className={cn(
         "relative isolate flex items-center overflow-hidden py-16 md:py-24 min-h-[40svh]",
-        image ? "bg-slate-950 text-white" : "bg-slate-950 text-white"
+        "bg-slate-950 text-white"
       )}
     >
       {/* Background */}
@@ -88,26 +88,22 @@ export function PageHero({
 
         {/* Description */}
         {description && (
-          <p className="text-lg md:text-xl text-white/90 mb-8 max-w-2xl mx-auto">
+          <p className={cn("text-lg md:text-xl text-white/90 mb-8 max-w-2xl", align === "center" && "mx-auto")}>
             {description}
           </p>
         )}
 
         {/* CTAs */}
         {(primaryCta || secondaryCta) && (
-          <div className={cn("flex gap-4 mb-8", align === "center" ? "justify-center" : "justify-start")}>
+          <div className={cn("flex flex-wrap gap-3 mb-8", align === "center" ? "justify-center" : "justify-start")}>
             {primaryCta && (
-              <Link href={primaryCta.href} className="inline-block">
-                <Button className="bg-primary hover:bg-primary-hover text-white">
-                  {primaryCta.label}
-                </Button>
+              <Link href={primaryCta.href} className={buttonVariants({ size: "lg" })}>
+                {primaryCta.label}
               </Link>
             )}
             {secondaryCta && (
-              <Link href={secondaryCta.href} className="inline-block">
-                <Button variant="outline" className="border-white/20 text-white hover:bg-white/10">
-                  {secondaryCta.label}
-                </Button>
+              <Link href={secondaryCta.href} className={buttonVariants({ variant: "outlineLight", size: "lg" })}>
+                {secondaryCta.label}
               </Link>
             )}
           </div>

@@ -1,56 +1,61 @@
-"use client";
-
 import Link from "next/link";
-import { faqs } from "@/data/faqs";
-import { motion } from "framer-motion";
-import { Button } from "@/components/ui/button";
-import { fadeInUpVariant, fadeInUpContainer } from "@/lib/motion";
+import { Plus } from "lucide-react";
+import { faqs as allFaqs } from "@/data/faqs";
+import { buttonVariants } from "@/components/ui/button";
+import { cn } from "@/lib/utils";
+import type { FAQ } from "@/types";
 
 interface FAQAccordionProps {
-  limit?: number;
+  /** Show only FAQs flagged `homepage: true`, plus a link to /faqs. */
+  homepage?: boolean;
+  items?: FAQ[];
+  title?: string;
+  description?: string;
+  id?: string;
+  className?: string;
 }
 
-export function FAQAccordion({ limit }: FAQAccordionProps) {
-  const displayFaqs = limit ? faqs.slice(0, limit) : faqs;
+/**
+ * Direct-answer FAQ block (server component). Native <details> so answers are in the HTML
+ * for search and AI engines; the open/close height animation is pure CSS (.faq-item).
+ */
+export function FAQAccordion({
+  homepage = false,
+  items,
+  title = "Frequently Asked Questions",
+  description = "Straight answers on pricing, installation, coverage, AMC and repair.",
+  id = "faq",
+  className,
+}: FAQAccordionProps) {
+  const list = items ?? (homepage ? allFaqs.filter((f) => f.homepage) : allFaqs);
 
   return (
-    <motion.section
-      initial="hidden"
-      whileInView="visible"
-      viewport={{ once: true, amount: 0.2 }}
-      variants={fadeInUpContainer}
-      className="py-20 bg-surface"
-    >
-      <div className="container max-w-3xl">
-        {/* <motion.div className="text-center mb-12" variants={fadeInUpVariant}>
-          <h2 className="text-4xl font-bold mb-4">Frequently Asked Questions</h2>
-          <p className="text-lg text-muted-foreground">
-            Find answers to common questions about our security systems
-          </p>
-        </motion.div> */}
-
-        <div className="space-y-4">
-          {displayFaqs.map((faq, idx) => (
-            <motion.details key={idx} variants={fadeInUpVariant} className="bg-card border border-border rounded-lg p-6 cursor-pointer group">
-              <summary className="font-semibold flex items-center justify-between">
-                {faq.question}
-                <span className="text-primary group-open:rotate-180 transition">+</span>
-              </summary>
-              <p className="text-muted-foreground mt-4">{faq.answer}</p>
-            </motion.details>
-          ))}
+    <section id={id} aria-labelledby={`${id}-title`} className={cn("bg-surface py-16 md:py-24", className)}>
+      <div className="container grid gap-10 lg:grid-cols-[0.8fr_1.2fr] lg:gap-16">
+        <div className="reveal">
+          <h2 id={`${id}-title`} className="text-3xl font-bold md:text-4xl">
+            {title}
+          </h2>
+          <p className="mt-3 text-muted-foreground">{description}</p>
+          {homepage && (
+            <Link href="/faqs" className={buttonVariants({ variant: "outline", className: "mt-6" })}>
+              Read all FAQs
+            </Link>
+          )}
         </div>
 
-        {limit && (
-          <motion.div variants={fadeInUpVariant} className="flex justify-center mt-12">
-            <Link href="/faqs">
-              <Button size="lg" variant="default">
-                Read More FAQs
-              </Button>
-            </Link>
-          </motion.div>
-        )}
+        <div className="space-y-3">
+          {list.map((faq) => (
+            <details key={faq.question} className="faq-item reveal group rounded-xl border border-border bg-background">
+              <summary className="flex cursor-pointer list-none items-start justify-between gap-4 p-5 font-semibold text-foreground">
+                <h3 className="text-base font-semibold md:text-lg">{faq.question}</h3>
+                <Plus className="faq-icon mt-1 h-5 w-5 shrink-0 text-primary" aria-hidden />
+              </summary>
+              <p className="px-5 pb-5 text-muted-foreground">{faq.answer}</p>
+            </details>
+          ))}
+        </div>
       </div>
-    </motion.section>
+    </section>
   );
 }
