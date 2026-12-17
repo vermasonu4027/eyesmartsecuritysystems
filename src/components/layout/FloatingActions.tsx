@@ -2,38 +2,38 @@
 
 import { usePathname } from "next/navigation";
 import { Phone, MessageCircle } from "lucide-react";
+import { TrackedLink } from "@/components/analytics/TrackedLink";
 import { business } from "@/data/business";
 
+/** Desktop/tablet floating Call + WhatsApp. Phones use MobileActionBar instead. */
 export function FloatingActions() {
   const pathname = usePathname();
+  if (pathname?.startsWith("/contact")) return null;
 
-  const isContactPage = pathname?.includes("/contact");
-
-  if (isContactPage) return null;
-
-  const whatsappMessage = encodeURIComponent("Hi, I'm interested in your security systems. Please contact me.");
-  const whatsappLink = `https://wa.me/${business.whatsapp}?text=${whatsappMessage}`;
+  const whatsappLink = `https://wa.me/${business.whatsapp}?text=${encodeURIComponent(
+    "Hi, I'm interested in your security systems. Please contact me."
+  )}`;
 
   return (
-    <div className="fixed bottom-6 right-6 z-40 flex flex-col gap-3">
-      <a
+    <div className="fixed bottom-6 right-6 z-40 hidden flex-col gap-3 md:flex">
+      <TrackedLink
         href={whatsappLink}
-        target="_blank"
-        rel="noopener noreferrer"
-        className="flex items-center justify-center w-14 h-14 bg-green-500 hover:bg-green-600 text-white rounded-full shadow-lg hover:shadow-xl transition-all"
-        aria-label="WhatsApp"
-        title="Chat on WhatsApp"
+        event="click_whatsapp"
+        params={{ location: "floating" }}
+        className="press flex h-14 w-14 items-center justify-center rounded-full bg-[#1fa855] text-white shadow-lg hover:bg-[#178a45] hover:text-white"
+        aria-label="Chat on WhatsApp"
       >
-        <MessageCircle className="w-6 h-6" />
-      </a>
-      <a
+        <MessageCircle className="h-6 w-6" aria-hidden />
+      </TrackedLink>
+      <TrackedLink
         href={`tel:${business.phone}`}
-        className="flex items-center justify-center w-14 h-14 bg-primary hover:bg-primary-hover text-primary-foreground rounded-full shadow-lg hover:shadow-xl transition-all"
-        aria-label="Call"
-        title="Call now"
+        event="click_call"
+        params={{ location: "floating" }}
+        className="press flex h-14 w-14 items-center justify-center rounded-full bg-primary text-white shadow-lg hover:bg-primary-hover hover:text-white"
+        aria-label={`Call ${business.phoneDisplay}`}
       >
-        <Phone className="w-6 h-6" />
-      </a>
+        <Phone className="h-6 w-6" aria-hidden />
+      </TrackedLink>
     </div>
   );
 }

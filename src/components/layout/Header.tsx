@@ -1,79 +1,76 @@
-"use client";
-
 import Link from "next/link";
-import { Phone } from "lucide-react";
-import { AnimatePresence } from "framer-motion";
-import { useState, useEffect } from "react";
+import { MapPin, Phone } from "lucide-react";
 import { Logo } from "./Logo";
 import { MobileNav } from "./MobileNav";
-import { AnimatedHamburger } from "./AnimatedHamburger";
+import { TrackedLink } from "@/components/analytics/TrackedLink";
+import { buttonVariants } from "@/components/ui/button";
 import { business } from "@/data/business";
-import { mainNav } from "@/data/navigation";
-import { Button } from "@/components/ui/button";
+import { mainNav, surveyHref } from "@/data/navigation";
 
 export function Header() {
-  const [open, setOpen] = useState(false);
-
-  useEffect(() => {
-    if (open) {
-      document.body.style.overflow = "hidden";
-    } else {
-      document.body.style.overflow = "auto";
-    }
-    return () => {
-      document.body.style.overflow = "auto";
-    };
-  }, [open]);
-
   return (
     <>
-      <div className="hidden md:block bg-gradient-to-r from-primary to-primary-hover border-b border-border">
-        <div className="container py-1 text-sm text-center text-white">
-          Serving all of Delhi NCR · Mon-Sat 9AM-8PM
+      {/* Utility bar: consistent NAP + hours, matching the Google Business Profile */}
+      <div className="hidden bg-slate-950 text-slate-200 md:block">
+        <div className="container flex items-center justify-between gap-4 py-2 text-xs lg:text-sm">
+          <p className="flex flex-wrap items-center gap-x-3 gap-y-1">
+            <span>Serving Delhi NCR &amp; Agra</span>
+            <span aria-hidden className="text-slate-500">·</span>
+            <span>Mon–Sat 9 AM – 8 PM</span>
+            <span aria-hidden className="text-slate-500">·</span>
+            <span className="font-medium text-emerald-400">{business.hours.emergency}</span>
+          </p>
+          <Link
+            href="/contact#map"
+            className="inline-flex items-center gap-1.5 text-slate-200 hover:text-white"
+          >
+            <MapPin className="h-3.5 w-3.5" aria-hidden />
+            Get Directions
+          </Link>
         </div>
       </div>
 
-      <header className="sticky top-0 z-40 w-full backdrop-blur-md bg-background/80 border-b border-border md:z-40">
-        <div className="container py-4 flex items-center justify-between">
-          <Link href="/" className="flex items-center gap-2">
+      <header className="header-raise sticky top-0 z-40 w-full border-b border-border bg-background/90 backdrop-blur-md">
+        <div className="container flex items-center justify-between gap-4 py-3">
+          <Link href="/" className="flex items-center gap-2 text-foreground hover:text-foreground" aria-label="Eye Smart Security Systems home">
             <Logo />
           </Link>
 
-          <nav className="hidden md:flex items-center gap-8">
+          <nav aria-label="Main" className="hidden items-center gap-6 lg:flex">
             {mainNav.map((item) => (
-              <Link key={item.href} href={item.href} className="text-sm font-medium hover:text-primary transition">
+              <Link
+                key={item.href}
+                href={item.href}
+                className="nav-underline py-1 text-sm font-medium text-foreground hover:text-primary"
+              >
                 {item.label}
               </Link>
             ))}
           </nav>
 
-          <div className="hidden md:flex items-center gap-4">
-            <a href={`tel:${business.phone}`} className="flex items-center gap-2 text-sm font-medium text-primary hover:text-primary-hover transition">
-              <Phone className="w-4 h-4" />
-              <span className="hidden lg:inline">{business.phoneDisplay}</span>
-            </a>
-            <Link href="/contact">
-              <Button size="sm">Get Free Quote</Button>
-            </Link>
+          <div className="hidden items-center gap-4 md:flex">
+            <TrackedLink
+              href={`tel:${business.phone}`}
+              event="click_call"
+              params={{ location: "header" }}
+              className="inline-flex items-center gap-2 text-sm font-semibold text-foreground hover:text-primary"
+            >
+              <Phone className="h-4 w-4 text-primary" aria-hidden />
+              {business.phoneDisplay}
+            </TrackedLink>
+            <TrackedLink
+              href={surveyHref()}
+              event="click_survey"
+              params={{ location: "header" }}
+              className={buttonVariants({ size: "sm" })}
+            >
+              Book Free Site Survey
+            </TrackedLink>
           </div>
 
-          <div className="md:hidden relative">
-            <button
-              onClick={() => setOpen(!open)}
-              className="p-2 hover:bg-accent/10 active:bg-accent/20 rounded-lg transition-colors duration-200 relative z-50"
-              aria-label="Toggle menu"
-              aria-expanded={open}
-              type="button"
-            >
-              <AnimatedHamburger isOpen={open} />
-            </button>
-          </div>
+          <MobileNav />
         </div>
       </header>
-
-      <AnimatePresence mode="wait">
-        {open && <MobileNav isOpen={open} onClose={() => setOpen(false)} />}
-      </AnimatePresence>
     </>
   );
 }

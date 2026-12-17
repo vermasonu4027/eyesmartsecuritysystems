@@ -1,8 +1,12 @@
-export function Logo() {
+export function Logo({ tone = "dark" }: { tone?: "dark" | "light" }) {
   return (
-    <div className="flex flex-col">
-      <span className="text-lg font-bold leading-tight">EYE SMART</span>
-      <span className="text-xs text-muted-foreground tracking-widest">SECURITY SYSTEMS</span>
-    </div>
+    <span className="flex flex-col">
+      <span className={`text-lg font-extrabold leading-tight tracking-tight ${tone === "light" ? "text-white" : "text-foreground"}`}>
+        EYE <span className="text-primary">SMART</span>
+      </span>
+      <span className={`text-[10px] tracking-[0.25em] ${tone === "light" ? "text-slate-400" : "text-muted-foreground"}`}>
+        SECURITY SYSTEMS
+      </span>
+    </span>
   );
 }

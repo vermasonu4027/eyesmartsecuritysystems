@@ -32,9 +32,25 @@ export const services: Service[] = [
     icon: "Headphones",
   },
   {
+    slug: "amc-repair",
+    name: "AMC & Camera/DVR Repair",
+    description: "Annual maintenance contracts and repair for existing CCTV cameras, DVRs and NVRs of most brands",
+    icon: "Wrench",
+  },
+  {
     slug: "cabling-networking",
     name: "Cabling & Networking",
     description: "Professional structured cabling and electrical wiring solutions",
     icon: "Wifi",
   },
 ];
+
+/** The 6 core capabilities shown on the homepage. */
+export const coreServiceSlugs = [
+  "cctv-surveillance",
+  "biometric-access",
+  "video-door-phones",
+  "alarm-intruder",
+  "intercom-epabx",
+  "amc-repair",
+] as const;

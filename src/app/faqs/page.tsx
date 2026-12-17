@@ -2,6 +2,11 @@ import { Metadata } from "next";
 import { buildMetadata } from "@/lib/seo";
 import { PageHero } from "@/components/sections/PageHero";
 import { FAQAccordion } from "@/components/sections/FAQAccordion";
+import { CTABanner } from "@/components/sections/CTABanner";
+import { faqs } from "@/data/faqs";
+import { faqSchema } from "@/lib/schema";
+import { SITE_URL } from "@/lib/constants";
+import { surveyHref } from "@/data/navigation";
 
 export const metadata: Metadata = buildMetadata(
   "Frequently Asked Questions",
@@ -12,6 +17,12 @@ export const metadata: Metadata = buildMetadata(
 export default function FAQsPage() {
   return (
     <>
+      <script
+        type="application/ld+json"
+        dangerouslySetInnerHTML={{
+          __html: JSON.stringify(faqSchema(faqs.map((f) => ({ q: f.question, a: f.answer })), `${SITE_URL}/faqs`)),
+        }}
+      />
       <PageHero
         title="Frequently Asked Questions"
         description="Everything you need to know about our security systems, installation, and support"
@@ -24,8 +35,8 @@ export default function FAQsPage() {
           alt: "FAQs hero background",
         }}
         primaryCta={{
-          label: "Get Free Quote",
-          href: "/contact",
+          label: "Book Free Site Survey",
+          href: surveyHref(),
         }}
         secondaryCta={{
           label: "Call Now",
@@ -33,7 +44,8 @@ export default function FAQsPage() {
         }}
       />
 
-      <FAQAccordion />
+      <FAQAccordion title="All questions" description="Pricing, installation, coverage, AMC, repair and how CCTV works." />
+      <CTABanner />
     </>
   );
 }

@@ -16,21 +16,35 @@ export const business: Business = {
     country: "India",
   },
   geo: {
-    lat: 28.5355,
-    lng: 77.391,
+    lat: 28.5491,
+    lng: 77.4003,
   },
   hours: {
     weekdays: "Mon–Sat: 9:00 AM – 8:00 PM",
-    emergency: "24/7 Emergency Service",
+    emergency: "24/7 Emergency Support",
   },
-  serviceAreas: ["Delhi", "Noida", "Greater Noida", "Ghaziabad", "Gurgaon", "Faridabad"],
+  openingHours: {
+    days: ["Monday", "Tuesday", "Wednesday", "Thursday", "Friday", "Saturday"],
+    opens: "09:00",
+    closes: "20:00",
+  },
+  rating: {
+    value: 5.0,
+    count: 295,
+  },
+  serviceAreas: ["Delhi", "Noida", "Greater Noida", "Ghaziabad", "Gurgaon", "Faridabad", "Agra"],
   founded: 2013,
   socials: {
     facebook: "#", // TODO: add URL
     instagram: "#", // TODO: add URL
-    google: "#", // TODO: add URL
+    google: "#", // TODO: add Google reviews URL
   },
 } as const;
 
+/** Where "Read our Google reviews" links go. Falls back to /contact (map + reviews) until the URL is set. */
+export const googleReviewsUrl = business.socials.google !== "#" ? business.socials.google : "/contact";
+
+export const yearsInBusiness = new Date().getFullYear() - business.founded;
+
 export const businessDescription =
-  "EYE SMART SECURITY SYSTEMS is a top-rated security system supplier and installer serving Noida, Greater Noida, and Ghaziabad since 2013. We offer end-to-end security solutions for home, office, and industrial properties, including HD & IP CCTV surveillance systems, biometric access control & time attendance, video door phones & EPABX intercoms, burglar intruder alarms & smart home security, and electrical wiring & network cabling.";
+  "EYE SMART SECURITY SYSTEMS installs commercial CCTV, biometric attendance, access control and smart security for shops, offices and cafés across Delhi NCR and Agra since 2013. Free site survey, transparent quotes, 1–2 day installation and dedicated AMC & repair support from our Noida Sector 81 base.";

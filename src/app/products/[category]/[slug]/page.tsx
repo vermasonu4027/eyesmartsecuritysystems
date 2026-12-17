@@ -1,5 +1,9 @@
 import { Metadata } from "next";
 import Image from "next/image";
+import Link from "next/link";
+import { CityLinksStrip } from "@/components/sections/CityLinksStrip";
+import { buttonVariants } from "@/components/ui/button";
+import { surveyHref } from "@/data/navigation";
 import { notFound } from "next/navigation";
 import { productCategories } from "@/data/products";
 import { buildMetadata } from "@/lib/seo";
@@ -49,6 +53,7 @@ export default async function ProductDetailPage({
               src={product.image}
               alt={product.name}
               fill
+              sizes="(min-width: 768px) 768px, 100vw"
               className="object-contain"
             />
           </div>
@@ -95,6 +100,13 @@ export default async function ProductDetailPage({
             </dl>
           </section>
         )}
+
+        <div className="mt-12 space-y-6">
+          <Link href={surveyHref()} className={buttonVariants({ size: "lg" })}>
+            Book Free Site Survey
+          </Link>
+          <CityLinksStrip />
+        </div>
       </div>
     </div>
   );

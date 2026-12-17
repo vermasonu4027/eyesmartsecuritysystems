@@ -16,6 +16,10 @@ const securityHeaders = [
 
 const nextConfig: NextConfig = {
   poweredByHeader: false,
+  images: {
+    // Product PNGs are ~900 KB each; serve modern formats.
+    formats: ["image/avif", "image/webp"],
+  },
   async headers() {
     return [
       {
